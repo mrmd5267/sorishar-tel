@@ -1,450 +1,294 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>খাঁটি সরিষার তেল - অর্ডার পেজ</title>
   <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Hind Siliguri", Arial, sans-serif;
+    }
     body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #713f12 0%, #ca8a04 50%, #fef08a 100%);
       margin: 0;
       padding: 20px 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      background: #fdf6e3;
+      color: #222;
     }
-
-    .order-box {
-      background-color: #ffffff;
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      border: 2px solid #e5b80b;
+    }
+    .hero-img {
       width: 100%;
-      max-width: 450px;
-      padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
-    }
-
-    .seller-header {
-      text-align: center;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #fef08a;
-    }
-
-    .seller-photo {
-      width: 110px;
-      height: 110px;
+      max-height: 240px;
       object-fit: cover;
-      object-position: top;
-      border-radius: 50%;
-      border: 4px solid #eab308;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      margin-bottom: 10px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      display: block;
     }
-
     .badge {
       display: inline-block;
-      background-color: #fef9c3;
-      color: #854d0e;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 6px;
+      background: #fff3cd;
+      color: #7a5800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
-
-    h2 {
-      margin: 4px 0;
-      color: #422006;
-      font-size: 23px;
+    h1 {
+      margin: 6px 0 8px;
+      font-size: 26px;
+      color: #3d2c00;
     }
-
     .subtitle {
-      color: #44403c;
-      font-size: 13.5px;
-      margin: 0 0 12px 0;
-      line-height: 1.6;
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #444;
     }
-
-    .helpline-top {
-      background-color: #fefce8;
-      border: 1px solid #facc15;
-      color: #713f12;
-      font-size: 13.5px;
-      font-weight: bold;
-      padding: 8px 12px;
-      border-radius: 8px;
-      display: inline-block;
-      margin-top: 4px;
+    .helpline {
+      background: #fffdf5;
+      border: 1px solid #f0d56c;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 18px;
     }
-
-    .helpline-top a {
-      color: #15803d;
-      text-decoration: none;
+    .helpline strong {
+      color: #0f766e;
     }
-
+    .form-group {
+      margin-bottom: 14px;
+    }
     label {
       display: block;
-      font-size: 14px;
-      font-weight: bold;
-      color: #292524;
-      margin-bottom: 5px;
-      margin-top: 10px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 15px;
     }
-
     input, select, textarea {
       width: 100%;
-      box-sizing: border-box;
       padding: 10px 12px;
-      border: 1px solid #d6d3d1;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 14px;
-      font-family: Arial, sans-serif;
+      font-size: 15px;
+      background: #fff;
     }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #ca8a04;
+    textarea {
+      min-height: 75px;
+      resize: vertical;
     }
-
-    .bill-box {
-      background-color: #fffbeb;
-      border: 1px solid #fde68a;
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 14px;
-      font-size: 14px;
-      color: #713f12;
+    .summary-box {
+      background: #fef9c3;
+      border: 1px solid #eab308;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 16px 0;
+      font-size: 15px;
+      line-height: 1.7;
     }
-
-    .bill-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .bill-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 16px;
-      font-weight: bold;
-      color: #422006;
-      border-top: 1px dashed #eab308;
-      padding-top: 8px;
+    .total-row {
+      font-size: 17px;
+      font-weight: 700;
+      color: #854d0e;
+      border-top: 1px dashed #ca8a04;
+      padding-top: 6px;
       margin-top: 6px;
     }
-
-    .btn-primary {
+    button {
       width: 100%;
-      margin-top: 16px;
       padding: 13px;
-      background-color: #16a34a;
-      color: #ffffff;
+      background: #15803d;
+      color: #fff;
       border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
       cursor: pointer;
     }
-
-    .btn-primary:hover {
-      background-color: #15803d;
+    button:hover {
+      background: #166534;
     }
-
-    .btn-primary:disabled {
-      background-color: #9ca3af;
+    button:disabled {
+      background: #86efac;
       cursor: not-allowed;
     }
-
-    .error-msg {
-      margin-top: 12px;
-      color: #dc2626;
-      font-size: 14px;
-      font-weight: bold;
-      text-align: center;
-    }
-
-    .result-panel {
+    .success-box {
       display: none;
-      margin-top: 16px;
-      padding: 14px;
-      background-color: #f0fdf4;
-      border: 1px solid #86efac;
+      margin-top: 18px;
+      padding: 16px;
       border-radius: 10px;
-    }
-
-    .success-banner {
-      background-color: #dcfce7;
-      color: #166534;
-      font-weight: bold;
-      font-size: 14px;
-      padding: 8px 10px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
-    .summary-text {
-      white-space: pre-line;
-      font-size: 13.5px;
-      line-height: 1.55;
+      background: #dcfce7;
+      border: 1px solid #22c55e;
       color: #14532d;
-      margin-bottom: 12px;
-    }
-
-    .action-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-copy {
-      flex: 1;
-      padding: 10px;
-      background-color: #1e293b;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .btn-whatsapp {
-      flex: 1;
-      padding: 10px;
-      background-color: #16a34a;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .alt-contact {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed #86efac;
-      font-size: 13px;
-      color: #374151;
-      text-align: center;
-      line-height: 1.5;
-    }
-
-    .alt-contact a {
-      color: #b45309;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .copy-status {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: bold;
-      color: #15803d;
-      text-align: center;
-      min-height: 18px;
+      font-size: 15px;
+      line-height: 1.65;
     }
   </style>
 </head>
 <body>
-
-  <div class="order-box">
-    <div class="seller-header">
-      <img src="sorisha.jpg" alt="সরিষা ক্ষেত ও বিক্রেতা" class="seller-photo">
-      <br>
-      <span class="badge">১০০% খাঁটি ও ঘানি ভাঙা</span>
-      <h2>খাঁটি সরিষার তেল</h2>
-      <p class="subtitle">নিজের তত্ত্বাবধানে বাছাই করা সরিষা থেকে ভাঙানো ১০০% খাঁটি ও নির্ভেজাল তেল। কোনো ক্যামিকেল বা ভেজাল নেই—স্বাস্থ্যসম্মত ও ঘরোয়া স্বাদের নিশ্চয়তা (ডেলিভারি চার্জ আলাদা)।</p>
-      <div class="helpline-top">
-        হেল্পলাইন / কল: <a href="tel:01931343880">01931343880</a>
-      </div>
+  <div class="container">
+    <img src="sorisha.jpg" alt="খাঁটি সরিষার তেল" class="hero-img" />
+    <span class="badge">১০০% খাঁটি ও ঘানি ভাঙা</span>
+    <h1>খাঁটি সরিষার তেল</h1>
+    <p class="subtitle">
+      নিজের তত্ত্বাবধানে বাছাই করা সরিষা থেকে ভাঙানো ১০০% খাঁটি ও নির্ভেজাল তেল। কোনো ক্যামিকেল বা ভেজাল নেই—স্বাস্থ্যসম্মত ও ঘরোয়া স্বাদের নিশ্চয়তা (ডেলিভারি চার্জ আলাদা)।
+    </p>
+    <div class="helpline">
+      হেল্পলাইন / কল: <strong>01931343880</strong>
     </div>
 
-    <label for="customerName">আপনার নাম *</label>
-    <input type="text" id="customerName" placeholder="যেমন: মো: রফিকুল ইসলাম">
-
-    <label for="phoneNumber">মোবাইল নম্বর *</label>
-    <input type="text" id="phoneNumber" placeholder="যেমন: 017XXXXXXXX">
-
-    <label for="packSize">পরিমাণ ও প্যাকেজ নির্বাচন করুন (ডেলিভারি চার্জ বাদে)</label>
-    <select id="packSize" onchange="updateBill()">
-      <option value="350">১ লিটার বোতল - ৩৫০ টাকা</option>
-      <option value="690">২ লিটার বোতল - ৬৯০ টাকা</option>
-      <option value="1680">৫ লিটার জার - ১৬৮০ টাকা</option>
-    </select>
-
-    <label for="quantity">কতটি বোতল/জার লাগবে?</label>
-    <input type="number" id="quantity" value="1" min="1" onchange="updateBill()" oninput="updateBill()">
-
-    <label for="deliveryArea">ডেলিভারি এলাকা নির্বাচন করুন</label>
-    <select id="deliveryArea" onchange="updateBill()">
-      <option value="60">স্থানীয় / নিকটবর্তী এলাকা - ৬০ টাকা</option>
-      <option value="120">অন্যান্য এলাকা / কুরিয়ার - ১২০ টাকা</option>
-    </select>
-
-    <label for="address">সম্পূর্ণ ডেলিভারি ঠিকানা *</label>
-    <textarea id="address" rows="2" placeholder="গ্রাম/এলাকা, থানা, জেলা"></textarea>
-
-    <div class="bill-box">
-      <div class="bill-row">
-        <span>তেলের মূল্য:</span>
-        <span id="oilCost">৩৫০ টাকা</span>
-      </div>
-      <div class="bill-row">
-        <span>ডেলিভারি চার্জ:</span>
-        <span id="deliveryCost">৬০ টাকা</span>
-      </div>
-      <div class="bill-total">
-        <span>সর্বমোট বিল:</span>
-        <span id="totalCost">৪১০ টাকা</span>
-      </div>
-    </div>
-
-    <button id="submitBtn" class="btn-primary" onclick="submitOrder()">অর্ডার কনফার্ম করুন</button>
-
-    <div id="errorBox" class="error-msg"></div>
-
-    <div id="resultPanel" class="result-panel">
-      <div class="success-banner">✅ আপনার অর্ডারটি সফলভাবে জমা হয়েছে!</div>
-      <div id="summaryText" class="summary-text"></div>
-
-      <div class="action-row">
-        <button class="btn-copy" onclick="copyOrderText()">অর্ডার কপি করুন</button>
-        <button class="btn-whatsapp" onclick="openWhatsApp()">WhatsApp-এ পাঠান</button>
+    <form id="orderForm">
+      <div class="form-group">
+        <label for="customerName">আপনার নাম *</label>
+        <input type="text" id="customerName" placeholder="যেমন: মো: রফিকুল ইসলাম" required />
       </div>
 
-      <div id="copyStatus" class="copy-status"></div>
-
-      <div class="alt-contact">
-        দ্রুত ডেলিভারির জন্য চাইলে WhatsApp বা Messenger-এ মেসেজ দিতে পারেন, অথবা হেল্পলাইনে কল করুন: <a href="tel:01931343880">01931343880</a> / <a id="smsLink" href="sms:01931343880">SMS করুন</a>।
+      <div class="form-group">
+        <label for="customerPhone">মোবাইল নম্বর *</label>
+        <input type="tel" id="customerPhone" placeholder="যেমন: 017XXXXXXXX" required />
       </div>
-    </div>
+
+      <div class="form-group">
+        <label for="packageSelect">পরিমাণ ও প্যাকেজ নির্বাচন করুন (ডেলিভারি চার্জ বাদে)</label>
+        <select id="packageSelect">
+          <option value="350" data-label="১ লিটার বোতল - ৩৫০ টাকা">১ লিটার বোতল - ৩৫০ টাকা</option>
+          <option value="690" data-label="২ লিটার বোতল - ৬৯০ টাকা">২ লিটার বোতল - ৬৯০ টাকা</option>
+          <option value="1680" data-label="৫ লিটার জার - ১৬৮০ টাকা">৫ লিটার জার - ১৬৮০ টাকা</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="quantityInput">কতটি বোতল/জার লাগবে?</label>
+        <input type="number" id="quantityInput" min="1" value="1" required />
+      </div>
+
+      <div class="form-group">
+        <label for="deliverySelect">ডেলিভারি এলাকা নির্বাচন করুন</label>
+        <select id="deliverySelect">
+          <option value="60" data-label="স্থানীয় / নিকটবর্তী এলাকা - ৬০ টাকা">স্থানীয় / নিকটবর্তী এলাকা - ৬০ টাকা</option>
+          <option value="120" data-label="অন্যান্য এলাকা / কুরিয়ার - ১২০ টাকা">অন্যান্য এলাকা / কুরিয়ার - ১২০ টাকা</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="customerAddress">সম্পূর্ণ ডেলিভারি ঠিকানা *</label>
+        <textarea id="customerAddress" placeholder="গ্রাম/এলাকা, থানা, জেলা" required></textarea>
+      </div>
+
+      <div class="summary-box">
+        <div>তেলের মূল্য: <strong id="oilCostText">৩৫০ টাকা</strong></div>
+        <div>ডেলিভারি চার্জ: <strong id="deliveryCostText">৬০ টাকা</strong></div>
+        <div class="total-row">সর্বমোট বিল: <span id="totalCostText">৪১০ টাকা</span></div>
+      </div>
+
+      <button type="submit" id="submitBtn">অর্ডার কনফার্ম করুন</button>
+    </form>
+
+    <div class="success-box" id="successBox"></div>
   </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAktW8uyXV5iY1W_qZE6LgiN-54c9cHvYG7hy292xzxBvekBRBpQ8Ssm9nNqq9P8L0/exec";
-    let generatedMessage = "";
 
-    function updateBill() {
-      let unitPrice = Number(document.getElementById("packSize").value);
-      let qty = Number(document.getElementById("quantity").value);
-      let delivery = Number(document.getElementById("deliveryArea").value);
+    const packageSelect = document.getElementById("packageSelect");
+    const quantityInput = document.getElementById("quantityInput");
+    const deliverySelect = document.getElementById("deliverySelect");
+    const oilCostText = document.getElementById("oilCostText");
+    const deliveryCostText = document.getElementById("deliveryCostText");
+    const totalCostText = document.getElementById("totalCostText");
+    const orderForm = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const successBox = document.getElementById("successBox");
 
-      if (qty < 1 || isNaN(qty)) {
-        qty = 1;
-      }
-
-      let oilTotal = unitPrice * qty;
-      let grandTotal = oilTotal + delivery;
-
-      document.getElementById("oilCost").innerText = oilTotal + " টাকা";
-      document.getElementById("deliveryCost").innerText = delivery + " টাকা";
-      document.getElementById("totalCost").innerText = grandTotal + " টাকা";
+    function toBanglaDigits(num) {
+      const banglaMap = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      return String(num).replace(/\d/g, (d) => banglaMap[Number(d)]);
     }
 
-    function submitOrder() {
-      let name = document.getElementById("customerName").value.trim();
-      let phone = document.getElementById("phoneNumber").value.trim();
-      let packSelect = document.getElementById("packSize");
-      let packText = packSelect.options[packSelect.selectedIndex].text;
-      let unitPrice = Number(packSelect.value);
-      let qty = Number(document.getElementById("quantity").value);
-      let deliverySelect = document.getElementById("deliveryArea");
-      let deliveryText = deliverySelect.options[deliverySelect.selectedIndex].text;
-      let delivery = Number(deliverySelect.value);
-      let address = document.getElementById("address").value.trim();
+    function calculateBill() {
+      const unitPrice = Number(packageSelect.value) || 0;
+      const qty = Math.max(1, Number(quantityInput.value) || 1);
+      const delivery = Number(deliverySelect.value) || 0;
+      const oilCost = unitPrice * qty;
+      const totalCost = oilCost + delivery;
 
-      let submitBtn = document.getElementById("submitBtn");
-      let errorBox = document.getElementById("errorBox");
-      let resultPanel = document.getElementById("resultPanel");
-      let summaryText = document.getElementById("summaryText");
-      let copyStatus = document.getElementById("copyStatus");
+      oilCostText.textContent = toBanglaDigits(oilCost) + " টাকা";
+      deliveryCostText.textContent = toBanglaDigits(delivery) + " টাকা";
+      totalCostText.textContent = toBanglaDigits(totalCost) + " টাকা";
 
-      errorBox.innerText = "";
-      copyStatus.innerText = "";
+      return { qty, oilCost, delivery, totalCost };
+    }
 
-      if (name === "" || phone === "" || address === "") {
-        resultPanel.style.display = "none";
-        errorBox.innerText = "দয়া করে আপনার নাম, মোবাইল নম্বর এবং ঠিকানা সঠিকভাবে লিখুন।";
-        return;
-      }
+    function generateOrderId() {
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      return "ORD-" + randomDigits;
+    }
 
-      if (qty < 1 || isNaN(qty)) {
-        resultPanel.style.display = "none";
-        errorBox.innerText = "পরিমাণ অন্তত ১ হতে হবে।";
-        return;
-      }
+    packageSelect.addEventListener("change", calculateBill);
+    quantityInput.addEventListener("input", calculateBill);
+    deliverySelect.addEventListener("change", calculateBill);
+    calculateBill();
 
-      let oilTotal = unitPrice * qty;
-      let grandTotal = oilTotal + delivery;
+    orderForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
 
-      generatedMessage =
-        "নতুন সরিষার তেলের অর্ডার:\n" +
-        "-------------------------\n" +
-        "নাম: " + name + "\n" +
-        "মোবাইল: " + phone + "\n" +
-        "প্যাকেজ: " + packText + "\n" +
-        "সংখ্যা: " + qty + " টি\n" +
-        "তেলের মূল্য: " + oilTotal + " টাকা\n" +
-        "ডেলিভারি: " + deliveryText + "\n" +
-        "সর্বমোট বিল: " + grandTotal + " টাকা\n" +
-        "ঠিকানা: " + address;
+      const { qty, oilCost, delivery, totalCost } = calculateBill();
+      const orderId = generateOrderId();
+      const selectedPkgOption = packageSelect.options[packageSelect.selectedIndex];
 
-      submitBtn.disabled = true;
-      submitBtn.innerText = "অর্ডার জমা হচ্ছে...";
-
-      let orderData = {
-        name: name,
-        phone: phone,
-        package: packText,
+      const payload = {
+        orderId: orderId,
+        name: document.getElementById("customerName").value.trim(),
+        phone: document.getElementById("customerPhone").value.trim(),
+        packageName: selectedPkgOption ? selectedPkgOption.dataset.label : packageSelect.value,
         quantity: qty,
-        oilCost: oilTotal,
-        delivery: delivery,
-        total: grandTotal,
-        address: address
+        oilCost: oilCost,
+        deliveryCost: delivery,
+        totalCost: totalCost,
+        address: document.getElementById("customerAddress").value.trim(),
+        status: "Pending"
       };
 
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(orderData)
-      })
-      .then(function () {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "অর্ডার পাঠানো হচ্ছে...";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        successBox.style.display = "block";
+        successBox.innerHTML =
+          "<strong>ধন্যবাদ! আপনার অর্ডারটি গ্রহণ করা হয়েছে।</strong><br>" +
+          "অর্ডার আইডি: <strong>" + orderId + "</strong><br>" +
+          "নাম: " + payload.name + "<br>" +
+          "সর্বমোট বিল: <strong>" + toBanglaDigits(totalCost) + " টাকা</strong><br>" +
+          "স্ট্যাটাস: <strong>Pending</strong>";
+
+        orderForm.reset();
+        calculateBill();
+      } catch (err) {
+        successBox.style.display = "block";
+        successBox.style.background = "#fee2e2";
+        successBox.style.borderColor = "#ef4444";
+        successBox.style.color = "#7f1d1d";
+        successBox.innerHTML = "দুঃখিত, অর্ডার পাঠাতে সমস্যা হয়েছে। অনুগ্রহ করে <strong>01931343880</strong> নম্বরে কল করুন।";
+      } finally {
         submitBtn.disabled = false;
-        submitBtn.innerText = "অর্ডার কনফার্ম করুন";
-        summaryText.innerText = generatedMessage;
-        document.getElementById("smsLink").href = "sms:01931343880?body=" + encodeURIComponent(generatedMessage);
-        resultPanel.style.display = "block";
-      })
-      .catch(function () {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "অর্ডার কনফার্ম করুন";
-        errorBox.innerText = "ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন, অথবা সরাসরি হেল্পলাইনে কল করুন।";
-      });
-    }
-
-    function copyOrderText() {
-      let copyStatus = document.getElementById("copyStatus");
-      if (!generatedMessage) return;
-
-      navigator.clipboard.writeText(generatedMessage).then(function () {
-        copyStatus.innerText = "✅ অর্ডারের তথ্য কপি হয়েছে!";
-      }).catch(function () {
-        copyStatus.innerText = "লেখাটি সিলেক্ট করে কপি করে নিন।";
-      });
-    }
-
-    function openWhatsApp() {
-      if (!generatedMessage) return;
-      let myWhatsApp = "8801931343880";
-      let whatsappURL = "https://wa.me/" + myWhatsApp + "?text=" + encodeURIComponent(generatedMessage);
-      window.open(whatsappURL, "_blank");
-    }
+        submitBtn.textContent = "অর্ডার কনফার্ম করুন";
+      }
+    });
   </script>
-
 </body>
 </html>
